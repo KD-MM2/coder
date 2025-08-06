@@ -43,15 +43,13 @@ import {
  * requiresLicense will skip the test if we're not running with a license added
  */
 export function requiresLicense() {
-	if (premiumTestsRequired) {
-		return;
-	}
-
-	test.skip(!license);
+	// SKIP LICENSE: Always run tests regardless of license
+	return;
 }
 
 export function requiresUnlicensed() {
-	test.skip(license.length > 0);
+	// SKIP LICENSE: Never skip tests for unlicensed features
+	return;
 }
 
 /**

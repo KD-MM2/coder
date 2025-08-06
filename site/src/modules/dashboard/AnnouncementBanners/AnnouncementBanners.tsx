@@ -6,8 +6,8 @@ export const AnnouncementBanners: FC = () => {
 	const { appearance, entitlements } = useDashboard();
 	const announcementBanners = appearance.announcement_banners;
 
-	const isEntitled =
-		entitlements.features.appearance.entitlement !== "not_entitled";
+	// SKIP LICENSE: Always entitled
+	const isEntitled = true;
 	if (!isEntitled) {
 		return null;
 	}

@@ -45,9 +45,7 @@ const AppearanceSettingsPage: FC = () => {
 			<AppearanceSettingsPageView
 				appearance={appearance}
 				onSaveAppearance={onSaveAppearance}
-				isEntitled={
-					entitlements.features.appearance.entitlement !== "not_entitled"
-				}
+				isEntitled={true} // SKIP LICENSE: Always entitled
 				isPremium={hasPremiumLicense}
 			/>
 		</>

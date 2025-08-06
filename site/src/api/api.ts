@@ -182,15 +182,13 @@ export const getURLWithSearchParams = (
 export const withDefaultFeatures = (
 	fs: Partial<TypesGen.Entitlements["features"]>,
 ): TypesGen.Entitlements["features"] => {
+	// SKIP LICENSE: Always enable all features
 	for (const feature of TypesGen.FeatureNames) {
-		// Skip fields that are already filled.
-		if (fs[feature] !== undefined) {
-			continue;
-		}
-
 		fs[feature] = {
-			enabled: false,
-			entitlement: "not_entitled",
+			enabled: true,
+			entitlement: "entitled",
+			limit: 99999999,
+			actual: 0,
 		};
 	}
 
@@ -1634,6 +1632,18 @@ class ApiMethods {
 	};
 
 	getEntitlements = async (): Promise<TypesGen.Entitlements> => {
+		// SKIP LICENSE: Always return full entitlements
+		return {
+			errors: [],
+			features: withDefaultFeatures({}),
+			has_license: true,
+			require_telemetry: false,
+			trial: false,
+			warnings: [],
+			refreshed_at: new Date().toISOString(),
+		};
+
+		/* Original code - commented out for license skip
 		try {
 			const response = await this.axios.get<TypesGen.Entitlements>(
 				"/api/v2/entitlements",
@@ -1654,6 +1664,7 @@ class ApiMethods {
 			}
 			throw ex;
 		}
+		*/
 	};
 
 	getExperiments = async (): Promise<TypesGen.Experiment[]> => {

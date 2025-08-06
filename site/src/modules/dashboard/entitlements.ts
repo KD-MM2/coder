@@ -9,16 +9,9 @@ export const getFeatureVisibility = (
 	hasLicense: boolean,
 	features: Record<string, Feature>,
 ): Record<string, boolean> => {
-	if (!hasLicense) {
-		return {};
-	}
-
+	// SKIP LICENSE: Always enable all features
 	const permissionPairs = Object.entries(features).map(
-		([feature, { entitlement, limit, actual, enabled }]) => {
-			const entitled = ["entitled", "grace_period"].includes(entitlement);
-			const limitCompliant = limit && actual ? limit >= actual : true;
-			return [feature, entitled && limitCompliant && enabled];
-		},
+		([feature, _]) => [feature, true]
 	);
 	return Object.fromEntries(permissionPairs);
 };
@@ -26,5 +19,6 @@ export const getFeatureVisibility = (
 export const selectFeatureVisibility = (
 	entitlements: Entitlements,
 ): Record<FeatureName, boolean> => {
-	return getFeatureVisibility(entitlements.has_license, entitlements.features);
+	// SKIP LICENSE: Always enable all features regardless of license
+	return getFeatureVisibility(true, entitlements.features);
 };

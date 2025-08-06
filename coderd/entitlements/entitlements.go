@@ -26,26 +26,23 @@ type Set struct {
 
 func New() *Set {
 	s := &Set{
-		// Some defaults for an unlicensed instance.
-		// These will be updated when coderd is initialized.
 		entitlements: codersdk.Entitlements{
 			Features:         map[codersdk.FeatureName]codersdk.Feature{},
 			Warnings:         []string{},
 			Errors:           []string{},
-			HasLicense:       false,
+			HasLicense:       true, // Force license
 			Trial:            false,
 			RequireTelemetry: false,
 			RefreshedAt:      time.Time{},
 		},
 		right2Update: make(chan struct{}, 1),
 	}
-	// Ensure all features are present in the entitlements. Our frontend
-	// expects this.
+	// Enable all features as entitled and enabled
 	for _, featureName := range codersdk.FeatureNames {
-		s.entitlements.AddFeature(featureName, codersdk.Feature{
-			Entitlement: codersdk.EntitlementNotEntitled,
-			Enabled:     false,
-		})
+		s.entitlements.Features[featureName] = codersdk.Feature{
+			Entitlement: codersdk.EntitlementEntitled,
+			Enabled:     true,
+		}
 	}
 	s.right2Update <- struct{}{} // one token, serialized updates
 	return s
